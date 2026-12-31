@@ -81,14 +81,3 @@ Open **`http://localhost:3000`** in your browser.
 | `GET` | `/api/items/{id}/compare` | Detailed side-by-side fee breakdown for one item |
 | `GET` | `/api/items/{id}/history?days=14` | Historical price trend points for charting |
 | `POST` | `/api/items/{id}/prices` | Crowdsourced price/coupon update + live history logging |
-
-## Data Source Note (Great Talking Point for Interviews)
-Zomato and Swiggy do not provide free public pricing APIs and restrict automated scraping. To keep this project legal, reliable, and 100% free:
-- It ships with an **idempotent realistic seed dataset** modeling real Indian delivery fee structures (packaging, platform fee, 5% GST, coupons).
-- It supports **crowdsourced price updates** (`POST /api/items/{id}/prices`) that automatically update current comparisons and append to `price_history`.
-- The database layer uses SQLAlchemy so switching from SQLite to PostgreSQL/Supabase requires changing only `DATABASE_URL`.
-
-## Ready-to-Use Resume Bullet Points
-- *Built **FoodCompare**, a multi-platform food price comparison REST API using **FastAPI, SQLAlchemy 2.0, and Pydantic v2** that ranks Zomato, Swiggy, ONDC, and direct prices by true payable cost (base + packaging + delivery + platform fee + 5% GST − coupons).*
-- *Designed a normalized relational schema with **5 SQL tables** and time-series `price_history` tracking, supporting idempotent seeding, crowdsourced price updates, filtering, and multi-criteria sorting (`best_price`, `savings`, `eta`).*
-- *Authored automated **Pytest** integration tests with an isolated in-memory SQLite fixture covering pricing math, search ranking, and live price updates; designed for zero-cost migration to **Supabase PostgreSQL** via environment configuration.*
